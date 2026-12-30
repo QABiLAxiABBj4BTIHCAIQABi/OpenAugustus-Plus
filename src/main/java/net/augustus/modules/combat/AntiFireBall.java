@@ -150,6 +150,7 @@ public class AntiFireBall extends EntityRotationModule implements ClickListener,
 
    private boolean isValidFireball(Entity entity) {
       return entity instanceof EntityFireball
+         && (((EntityFireball)entity).shootingEntity == null || !((EntityFireball)entity).shootingEntity.isEntityEqual(mc.thePlayer))
          && (double)entity.ticksExisted > this.ticksExisted.getValue()
          && (double)mc.thePlayer.getDistanceToEntity(entity) < this.preAimRange.getValue()
          && (double)mc.thePlayer.getDistanceToEntity(entity) <= mc.thePlayer.getDistance(entity.prevPosX, entity.prevPosY, entity.prevPosZ);
