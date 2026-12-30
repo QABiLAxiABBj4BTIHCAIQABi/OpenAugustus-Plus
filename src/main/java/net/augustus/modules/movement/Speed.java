@@ -24,6 +24,7 @@ import net.augustus.modules.modes.speed.OldMinemoraSpeedMode;
 import net.augustus.modules.modes.speed.SentrySpeedMode;
 import net.augustus.modules.modes.speed.VerusSpeedMode;
 import net.augustus.modules.modes.speed.MotionSpeedMode;
+import net.augustus.modules.modes.speed.JumpSpeedMode;
 import net.augustus.modules.modes.speed.VerusLowHopSpeedMode;
 import net.augustus.modules.modes.speed.MatrixSpeedMode;
 import net.augustus.modules.modes.speed.Matrix7SpeedMode;
@@ -89,6 +90,7 @@ public class Speed
    public final DoubleValue vanillaSpeed;
    public final DoubleValue dojoSpeed;
    public final DoubleValue height;
+   public final DoubleValue jumpMotion;
    public final BooleanValue damageBoost;
    public final DoubleValue dmgSpeed;
    public final BooleanValue strafe;
@@ -123,6 +125,7 @@ public class Speed
          return this.mode.getSelectedValue().equals("VBhop");
       };
       this.height = stringValue4.visibleWhen(condition3);
+      this.jumpMotion = new DoubleValue(this, "JumpMotion", 0.5, 0.37, 1.0, 2).visibleWhen(() -> this.mode.getSelectedValue().equals("Jump"));
       this.damageBoost = (BooleanValue)new BooleanValue(this, "DamageBoost", false).withVisibility(() -> this.isDamageBoostVisible());
       this.dmgSpeed = new DoubleValue(this, "DMGSpeed", 1.0, 0.0, 2.0, 2).visibleWhen(() -> this.isDamageSpeedVisible());
       this.strafe = (BooleanValue)new BooleanValue(this, "Strafe", false).withVisibility(() -> this.isStrafeVisible());
@@ -178,6 +181,7 @@ public class Speed
       this.registerMode(new FortyFiveDegreeSpeedMode("45Degree", this));
       this.registerMode(new EntitySpeedMode("EntitySpeed", this));
       this.registerMode(new MotionSpeedMode("Motion", this));
+      this.registerMode(new JumpSpeedMode("Jump", this));
       Augustus.getInstance().getClass();
       this.builtinModes = new HashMap(this.modesByName);
       this.reloadCustomModes();
